@@ -1,0 +1,103 @@
+
+import sqlite3
+from pathlib import Path
+
+
+class TrafficDatabase:
+    """Store extracted traffic-window features in SQLite."""
+
+    def __init__(self, db_path="data/traffic.db"):
+        self.db_path = Path(db_path)
+        self.db_path.parent.mkdir(parents=True, exist_ok=True)
+
+        self.connection = sqlite3.connect(self.db_path)
+        self.connection.row_factory = sqlite3.Row
+
+        self._create_table()
+
+    def _create_table(self):
+        self.connection.execute("""
+            CREATE TABLE IF NOT EXISTS traffic_windows (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                window_start REAL NOT NULL,
+                window_seconds REAL NOT NULL,
+                packet_count INTEGER NOT NULL,
+                total_bytes INTEGER NOT NULL,
+                packets_per_second REAL NOT NULL,
+                bytes_per_second REAL NOT NULL,
+                tcp_count INTEGER NOT NULL,
+                udp_count INTEGER NOT NULL,
+                icmp_count INTEGER NOT NULL,
+                syn_count INTEGER NOT NULL,
+                ack_count INTEGER NOT NULL,
+                rst_count INTEGER NOT NULL,
+                unique_source_ips INTEGER NOT NULL,
+                average_packet_size REAL NOT NULL,
+                average_inter_arrival_seconds REAL NOT NULL,
+                created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+            )
+        """)
+        self.connection.commit()
+
+    def insert_features(self, features):
+        """Insert one feature dictionary and return its row ID."""
+
+        if not features:
+            raise ValueError("Features cannot be empty")
+
+        columns = (
+            "window_start",
+            "window_seconds",
+            "packet_count",
+            "total_bytes",
+            "packets_per_second",
+            "bytes_per_second",
+            "tcp_count",
+            "udp_count",
+            "icmp_count",
+            "syn_count",
+            "ack_count",
+            "rst_count",
+            "unique_source_ips",
+            "average_packet_size",
+            "average_inter_arrival_seconds",
+        )
+
+        values = [features[column] for column in columns]
+        placeholders = ", ".join("?" for _ in columns)
+
+        cursor = self.connection.execute(
+            f"""
+            INSERT INTO traffic_windows ({", ".join(columns)})
+            VALUES ({placeholders})
+            """,
+            values,
+        )
+
+        self.connection.commit()
+        return cursor.lastrowid
+
+    def get_recent(self, limit=10):
+        """Return the most recent stored feature records."""
+
+        if limit < 1:
+            raise ValueError("limit must be positive")
+
+        cursor = self.connection.execute(
+            """
+            SELECT * FROM traffic_windows
+            ORDER BY id DESC
+            LIMIT ?
+            """,
+            (limit,),
+        )
+        return [dict(row) for row in cursor.fetchall()]
+
+    def close(self):
+        self.connection.close()
+
+
+if __name__ == "__main__":
+    database = TrafficDatabase()
+    print(f"Database initialized at: {database.db_path.resolve()}")
+    database.close()

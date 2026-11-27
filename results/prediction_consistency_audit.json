@@ -1,0 +1,223 @@
+{
+    "project": "DDoS Protection System",
+    "dataset_sha256": "f5102bede8469166043d4b325972b33db7878919a2fe13701a6a3b47bfd3b891",
+    "test_windows": 3362,
+    "latency_repetitions": 300,
+    "models": {
+        "Random Forest": {
+            "direct_prediction": {
+                "accuracy": 0.9339678762641285,
+                "balanced_accuracy": 0.9425615414943842,
+                "attack_precision": 0.9830588235294118,
+                "attack_recall": 0.9182417582417582,
+                "attack_f1": 0.9495454545454546,
+                "false_positives": 36,
+                "false_negatives": 186,
+                "confusion_matrix": [
+                    [
+                        1051,
+                        36
+                    ],
+                    [
+                        186,
+                        2089
+                    ]
+                ],
+                "batch_prediction_seconds": 0.051388300000326126,
+                "batch_latency_ms_per_window": 0.015285038667556847
+            },
+            "probability_threshold_0_5": {
+                "accuracy": 0.9339678762641285,
+                "balanced_accuracy": 0.9425615414943842,
+                "attack_precision": 0.9830588235294118,
+                "attack_recall": 0.9182417582417582,
+                "attack_f1": 0.9495454545454546,
+                "false_positives": 36,
+                "false_negatives": 186,
+                "confusion_matrix": [
+                    [
+                        1051,
+                        36
+                    ],
+                    [
+                        186,
+                        2089
+                    ]
+                ],
+                "batch_prediction_seconds": 0.049188499999672786,
+                "batch_latency_ms_per_window": 0.01463072575837977
+            },
+            "prediction_disagreements": 0,
+            "single_window_latency": {
+                "repetitions": 300,
+                "predict_median_ms": 28.658899999982168,
+                "predict_p95_ms": 31.900465000148873,
+                "predict_proba_median_ms": 28.553399999964313,
+                "predict_proba_p95_ms": 31.32619500015608
+            }
+        },
+        "SVC": {
+            "direct_prediction": {
+                "accuracy": 0.7953599048185603,
+                "balanced_accuracy": 0.8391831535529788,
+                "attack_precision": 0.976004799040192,
+                "attack_recall": 0.7151648351648352,
+                "attack_f1": 0.8254693049213597,
+                "false_positives": 40,
+                "false_negatives": 648,
+                "confusion_matrix": [
+                    [
+                        1047,
+                        40
+                    ],
+                    [
+                        648,
+                        1627
+                    ]
+                ],
+                "batch_prediction_seconds": 0.7245179999999891,
+                "batch_latency_ms_per_window": 0.21550208209398844
+            },
+            "probability_threshold_0_5": {
+                "accuracy": 0.8301606186793575,
+                "balanced_accuracy": 0.8370340790763974,
+                "attack_precision": 0.9226190476190477,
+                "attack_recall": 0.8175824175824176,
+                "attack_f1": 0.8669307853647168,
+                "false_positives": 156,
+                "false_negatives": 415,
+                "confusion_matrix": [
+                    [
+                        931,
+                        156
+                    ],
+                    [
+                        415,
+                        1860
+                    ]
+                ],
+                "batch_prediction_seconds": 0.7394799000003331,
+                "batch_latency_ms_per_window": 0.2199523795360896
+            },
+            "prediction_disagreements": 349,
+            "single_window_latency": {
+                "repetitions": 300,
+                "predict_median_ms": 0.8714499999769032,
+                "predict_p95_ms": 0.944660000050135,
+                "predict_proba_median_ms": 0.8672500000557193,
+                "predict_proba_p95_ms": 0.951050000116993
+            }
+        },
+        "Decision Tree": {
+            "direct_prediction": {
+                "accuracy": 0.9193932183224272,
+                "balanced_accuracy": 0.9072917698676668,
+                "attack_precision": 0.9394736842105263,
+                "attack_recall": 0.9415384615384615,
+                "attack_f1": 0.9405049396267837,
+                "false_positives": 138,
+                "false_negatives": 133,
+                "confusion_matrix": [
+                    [
+                        949,
+                        138
+                    ],
+                    [
+                        133,
+                        2142
+                    ]
+                ],
+                "batch_prediction_seconds": 0.0009248000001207402,
+                "batch_latency_ms_per_window": 0.00027507436053561573
+            },
+            "probability_threshold_0_5": {
+                "accuracy": 0.9193932183224272,
+                "balanced_accuracy": 0.9072917698676668,
+                "attack_precision": 0.9394736842105263,
+                "attack_recall": 0.9415384615384615,
+                "attack_f1": 0.9405049396267837,
+                "false_positives": 138,
+                "false_negatives": 133,
+                "confusion_matrix": [
+                    [
+                        949,
+                        138
+                    ],
+                    [
+                        133,
+                        2142
+                    ]
+                ],
+                "batch_prediction_seconds": 0.0009549999999762804,
+                "batch_latency_ms_per_window": 0.00028405710885671633
+            },
+            "prediction_disagreements": 0,
+            "single_window_latency": {
+                "repetitions": 300,
+                "predict_median_ms": 0.4183500002454821,
+                "predict_p95_ms": 0.49330499984989734,
+                "predict_proba_median_ms": 0.4109999999855063,
+                "predict_proba_p95_ms": 0.5005850000998181
+            }
+        },
+        "XGBoost": {
+            "direct_prediction": {
+                "accuracy": 0.9205829863176681,
+                "balanced_accuracy": 0.9374754592233894,
+                "attack_precision": 0.9921568627450981,
+                "attack_recall": 0.8896703296703297,
+                "attack_f1": 0.9381228273464658,
+                "false_positives": 16,
+                "false_negatives": 251,
+                "confusion_matrix": [
+                    [
+                        1071,
+                        16
+                    ],
+                    [
+                        251,
+                        2024
+                    ]
+                ],
+                "batch_prediction_seconds": 0.004595399999743677,
+                "batch_latency_ms_per_window": 0.001366864961256299
+            },
+            "probability_threshold_0_5": {
+                "accuracy": 0.9205829863176681,
+                "balanced_accuracy": 0.9374754592233894,
+                "attack_precision": 0.9921568627450981,
+                "attack_recall": 0.8896703296703297,
+                "attack_f1": 0.9381228273464658,
+                "false_positives": 16,
+                "false_negatives": 251,
+                "confusion_matrix": [
+                    [
+                        1071,
+                        16
+                    ],
+                    [
+                        251,
+                        2024
+                    ]
+                ],
+                "batch_prediction_seconds": 0.0033596000002944493,
+                "batch_latency_ms_per_window": 0.0009992861392904369
+            },
+            "prediction_disagreements": 0,
+            "single_window_latency": {
+                "repetitions": 300,
+                "predict_median_ms": 1.1836500000299566,
+                "predict_p95_ms": 1.5348750002885936,
+                "predict_proba_median_ms": 1.132400000187772,
+                "predict_proba_p95_ms": 1.4506899999332745
+            }
+        }
+    },
+    "notes": [
+        "Direct predictions use each estimator's predict method.",
+        "Probability predictions use predict_proba with threshold 0.5.",
+        "Single-window timings use repeated calls on one test window.",
+        "Batch timings are measured separately.",
+        "No saved models or datasets were modified."
+    ]
+}

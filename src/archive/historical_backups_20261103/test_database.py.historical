@@ -1,0 +1,33 @@
+
+from database import TrafficDatabase
+
+sample_features = {
+    "window_start": 1000.0,
+    "window_seconds": 1.0,
+    "packet_count": 3,
+    "total_bytes": 150,
+    "packets_per_second": 3.0,
+    "bytes_per_second": 150.0,
+    "tcp_count": 2,
+    "udp_count": 1,
+    "icmp_count": 0,
+    "syn_count": 1,
+    "ack_count": 1,
+    "rst_count": 0,
+    "unique_source_ips": 2,
+    "average_packet_size": 50.0,
+    "average_inter_arrival_seconds": 0.1,
+}
+
+database = TrafficDatabase()
+
+try:
+    row_id = database.insert_features(sample_features)
+    print("Inserted record ID:", row_id)
+
+    records = database.get_recent(limit=5)
+    print("Recent records:", len(records))
+    print("Latest record:", records[0] if records else None)
+finally:
+    database.close()
+

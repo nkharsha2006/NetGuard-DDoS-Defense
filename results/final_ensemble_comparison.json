@@ -1,0 +1,528 @@
+{
+    "project": "DDoS Protection System",
+    "dataset_sha256": "f5102bede8469166043d4b325972b33db7878919a2fe13701a6a3b47bfd3b891",
+    "dataset": "C:\\Users\\nkhar\\Downloads\\DDoS-Protection\\data\\processed\\combined_window_experiment.csv",
+    "method": {
+        "original_split": "Chronological 80/20",
+        "validation_split": "Chronological 80/20 inside original training period",
+        "ensemble_weight_method": "Normalized validation balanced accuracy",
+        "decision_threshold": 0.5,
+        "test_set_used_for_weight_selection": false
+    },
+    "window_counts": {
+        "temporary_fit": 10758,
+        "validation": 2690,
+        "final_test": 3362
+    },
+    "validation_metrics": {
+        "Random Forest": {
+            "accuracy": 0.9438661710037175,
+            "balanced_accuracy": 0.9460526315789474,
+            "attack_precision": 0.984992496248124,
+            "attack_recall": 0.9421052631578948,
+            "attack_f1": 0.963071655661531,
+            "true_negatives": 570,
+            "false_positives": 30,
+            "false_negatives": 121,
+            "true_positives": 1969,
+            "confusion_matrix": [
+                [
+                    570,
+                    30
+                ],
+                [
+                    121,
+                    1969
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8248914616497829,
+                    "recall": 0.95,
+                    "f1-score": 0.8830364058869093,
+                    "support": 600.0
+                },
+                "ATTACK": {
+                    "precision": 0.984992496248124,
+                    "recall": 0.9421052631578948,
+                    "f1-score": 0.963071655661531,
+                    "support": 2090.0
+                },
+                "accuracy": 0.9438661710037175,
+                "macro avg": {
+                    "precision": 0.9049419789489535,
+                    "recall": 0.9460526315789474,
+                    "f1-score": 0.9230540307742201,
+                    "support": 2690.0
+                },
+                "weighted avg": {
+                    "precision": 0.9492822283079735,
+                    "recall": 0.9438661710037175,
+                    "f1-score": 0.9452199270872659,
+                    "support": 2690.0
+                }
+            }
+        },
+        "SVC": {
+            "accuracy": 0.8862453531598513,
+            "balanced_accuracy": 0.8816427432216906,
+            "attack_precision": 0.9607438016528925,
+            "attack_recall": 0.8899521531100478,
+            "attack_f1": 0.9239940387481371,
+            "true_negatives": 524,
+            "false_positives": 76,
+            "false_negatives": 230,
+            "true_positives": 1860,
+            "confusion_matrix": [
+                [
+                    524,
+                    76
+                ],
+                [
+                    230,
+                    1860
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.6949602122015915,
+                    "recall": 0.8733333333333333,
+                    "f1-score": 0.7740029542097489,
+                    "support": 600.0
+                },
+                "ATTACK": {
+                    "precision": 0.9607438016528925,
+                    "recall": 0.8899521531100478,
+                    "f1-score": 0.9239940387481371,
+                    "support": 2090.0
+                },
+                "accuracy": 0.8862453531598513,
+                "macro avg": {
+                    "precision": 0.827852006927242,
+                    "recall": 0.8816427432216906,
+                    "f1-score": 0.848998496478943,
+                    "support": 2690.0
+                },
+                "weighted avg": {
+                    "precision": 0.9014612166451673,
+                    "recall": 0.8862453531598513,
+                    "f1-score": 0.8905387782563032,
+                    "support": 2690.0
+                }
+            }
+        },
+        "Decision Tree": {
+            "accuracy": 0.9286245353159851,
+            "balanced_accuracy": 0.8952511961722488,
+            "attack_precision": 0.9527671755725191,
+            "attack_recall": 0.9555023923444976,
+            "attack_f1": 0.9541328236980411,
+            "true_negatives": 501,
+            "false_positives": 99,
+            "false_negatives": 93,
+            "true_positives": 1997,
+            "confusion_matrix": [
+                [
+                    501,
+                    99
+                ],
+                [
+                    93,
+                    1997
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8434343434343434,
+                    "recall": 0.835,
+                    "f1-score": 0.8391959798994975,
+                    "support": 600.0
+                },
+                "ATTACK": {
+                    "precision": 0.9527671755725191,
+                    "recall": 0.9555023923444976,
+                    "f1-score": 0.9541328236980411,
+                    "support": 2090.0
+                },
+                "accuracy": 0.9286245353159851,
+                "macro avg": {
+                    "precision": 0.8981007595034313,
+                    "recall": 0.8952511961722488,
+                    "f1-score": 0.8966644017987693,
+                    "support": 2690.0
+                },
+                "weighted avg": {
+                    "precision": 0.9283806702628888,
+                    "recall": 0.9286245353159851,
+                    "f1-score": 0.9284963529623065,
+                    "support": 2690.0
+                }
+            }
+        },
+        "XGBoost": {
+            "accuracy": 0.9230483271375465,
+            "balanced_accuracy": 0.9391905901116427,
+            "attack_precision": 0.9901093180635085,
+            "attack_recall": 0.9100478468899521,
+            "attack_f1": 0.9483919222139118,
+            "true_negatives": 581,
+            "false_positives": 19,
+            "false_negatives": 188,
+            "true_positives": 1902,
+            "confusion_matrix": [
+                [
+                    581,
+                    19
+                ],
+                [
+                    188,
+                    1902
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.7555266579973993,
+                    "recall": 0.9683333333333334,
+                    "f1-score": 0.8487947406866326,
+                    "support": 600.0
+                },
+                "ATTACK": {
+                    "precision": 0.9901093180635085,
+                    "recall": 0.9100478468899521,
+                    "f1-score": 0.9483919222139118,
+                    "support": 2090.0
+                },
+                "accuracy": 0.9230483271375465,
+                "macro avg": {
+                    "precision": 0.8728179880304539,
+                    "recall": 0.9391905901116427,
+                    "f1-score": 0.8985933314502722,
+                    "support": 2690.0
+                },
+                "weighted avg": {
+                    "precision": 0.9377860481602871,
+                    "recall": 0.9230483271375465,
+                    "f1-score": 0.9261769374866377,
+                    "support": 2690.0
+                }
+            }
+        }
+    },
+    "ensemble_weights": {
+        "Random Forest": 0.25833347850324023,
+        "SVC": 0.24074541843773953,
+        "Decision Tree": 0.2444614051285625,
+        "XGBoost": 0.2564596979304578
+    },
+    "individual_test_results": {
+        "Random Forest": {
+            "accuracy": 0.9339678762641285,
+            "balanced_accuracy": 0.9425615414943842,
+            "attack_precision": 0.9830588235294118,
+            "attack_recall": 0.9182417582417582,
+            "attack_f1": 0.9495454545454546,
+            "true_negatives": 1051,
+            "false_positives": 36,
+            "false_negatives": 186,
+            "true_positives": 2089,
+            "confusion_matrix": [
+                [
+                    1051,
+                    36
+                ],
+                [
+                    186,
+                    2089
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8496362166531932,
+                    "recall": 0.9668813247470102,
+                    "f1-score": 0.9044750430292599,
+                    "support": 1087.0
+                },
+                "ATTACK": {
+                    "precision": 0.9830588235294118,
+                    "recall": 0.9182417582417582,
+                    "f1-score": 0.9495454545454546,
+                    "support": 2275.0
+                },
+                "accuracy": 0.9339678762641285,
+                "macro avg": {
+                    "precision": 0.9163475200913025,
+                    "recall": 0.9425615414943842,
+                    "f1-score": 0.9270102487873573,
+                    "support": 3362.0
+                },
+                "weighted avg": {
+                    "precision": 0.9399206992954887,
+                    "recall": 0.9339678762641285,
+                    "f1-score": 0.9349733137607718,
+                    "support": 3362.0
+                }
+            },
+            "prediction_seconds": 0.05016410000007454,
+            "latency_ms_per_window": 0.014920910172538531
+        },
+        "SVC": {
+            "accuracy": 0.8301606186793575,
+            "balanced_accuracy": 0.8370340790763974,
+            "attack_precision": 0.9226190476190477,
+            "attack_recall": 0.8175824175824176,
+            "attack_f1": 0.8669307853647168,
+            "true_negatives": 931,
+            "false_positives": 156,
+            "false_negatives": 415,
+            "true_positives": 1860,
+            "confusion_matrix": [
+                [
+                    931,
+                    156
+                ],
+                [
+                    415,
+                    1860
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.6916790490341753,
+                    "recall": 0.8564857405703772,
+                    "f1-score": 0.7653103164817098,
+                    "support": 1087.0
+                },
+                "ATTACK": {
+                    "precision": 0.9226190476190477,
+                    "recall": 0.8175824175824176,
+                    "f1-score": 0.8669307853647168,
+                    "support": 2275.0
+                },
+                "accuracy": 0.8301606186793575,
+                "macro avg": {
+                    "precision": 0.8071490483266115,
+                    "recall": 0.8370340790763974,
+                    "f1-score": 0.8161205509232132,
+                    "support": 3362.0
+                },
+                "weighted avg": {
+                    "precision": 0.8479516536684956,
+                    "recall": 0.8301606186793575,
+                    "f1-score": 0.8340749109816624,
+                    "support": 3362.0
+                }
+            },
+            "prediction_seconds": 0.5460768999996617,
+            "latency_ms_per_window": 0.16242620463999455
+        },
+        "Decision Tree": {
+            "accuracy": 0.9193932183224272,
+            "balanced_accuracy": 0.9072917698676668,
+            "attack_precision": 0.9394736842105263,
+            "attack_recall": 0.9415384615384615,
+            "attack_f1": 0.9405049396267837,
+            "true_negatives": 949,
+            "false_positives": 138,
+            "false_negatives": 133,
+            "true_positives": 2142,
+            "confusion_matrix": [
+                [
+                    949,
+                    138
+                ],
+                [
+                    133,
+                    2142
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8770794824399261,
+                    "recall": 0.8730450781968722,
+                    "f1-score": 0.8750576302443522,
+                    "support": 1087.0
+                },
+                "ATTACK": {
+                    "precision": 0.9394736842105263,
+                    "recall": 0.9415384615384615,
+                    "f1-score": 0.9405049396267837,
+                    "support": 2275.0
+                },
+                "accuracy": 0.9193932183224272,
+                "macro avg": {
+                    "precision": 0.9082765833252262,
+                    "recall": 0.9072917698676668,
+                    "f1-score": 0.907781284935568,
+                    "support": 3362.0
+                },
+                "weighted avg": {
+                    "precision": 0.9193004250419831,
+                    "recall": 0.9193932183224272,
+                    "f1-score": 0.9193445513761285,
+                    "support": 3362.0
+                }
+            },
+            "prediction_seconds": 0.0011337999999341264,
+            "latency_ms_per_window": 0.00033723973823144746
+        },
+        "XGBoost": {
+            "accuracy": 0.9205829863176681,
+            "balanced_accuracy": 0.9374754592233894,
+            "attack_precision": 0.9921568627450981,
+            "attack_recall": 0.8896703296703297,
+            "attack_f1": 0.9381228273464658,
+            "true_negatives": 1071,
+            "false_positives": 16,
+            "false_negatives": 251,
+            "true_positives": 2024,
+            "confusion_matrix": [
+                [
+                    1071,
+                    16
+                ],
+                [
+                    251,
+                    2024
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8101361573373677,
+                    "recall": 0.985280588776449,
+                    "f1-score": 0.8891656288916563,
+                    "support": 1087.0
+                },
+                "ATTACK": {
+                    "precision": 0.9921568627450981,
+                    "recall": 0.8896703296703297,
+                    "f1-score": 0.9381228273464658,
+                    "support": 2275.0
+                },
+                "accuracy": 0.9205829863176681,
+                "macro avg": {
+                    "precision": 0.9011465100412328,
+                    "recall": 0.9374754592233894,
+                    "f1-score": 0.9136442281190611,
+                    "support": 3362.0
+                },
+                "weighted avg": {
+                    "precision": 0.9333060278913792,
+                    "recall": 0.9205829863176681,
+                    "f1-score": 0.9222940127360024,
+                    "support": 3362.0
+                }
+            },
+            "prediction_seconds": 0.005042399999638292,
+            "latency_ms_per_window": 0.0014998215346931267
+        }
+    },
+    "ensemble_test_results": {
+        "Majority Voting": {
+            "accuracy": 0.9330755502676978,
+            "balanced_accuracy": 0.9399805897873975,
+            "attack_precision": 0.9794200187090739,
+            "attack_recall": 0.9204395604395604,
+            "attack_f1": 0.9490142760027193,
+            "true_negatives": 1043,
+            "false_positives": 44,
+            "false_negatives": 181,
+            "true_positives": 2094,
+            "confusion_matrix": [
+                [
+                    1043,
+                    44
+                ],
+                [
+                    181,
+                    2094
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8521241830065359,
+                    "recall": 0.9595216191352346,
+                    "f1-score": 0.9026395499783644,
+                    "support": 1087.0
+                },
+                "ATTACK": {
+                    "precision": 0.9794200187090739,
+                    "recall": 0.9204395604395604,
+                    "f1-score": 0.9490142760027193,
+                    "support": 2275.0
+                },
+                "accuracy": 0.9330755502676978,
+                "macro avg": {
+                    "precision": 0.9157721008578049,
+                    "recall": 0.9399805897873975,
+                    "f1-score": 0.9258269129905419,
+                    "support": 3362.0
+                },
+                "weighted avg": {
+                    "precision": 0.9382627987778845,
+                    "recall": 0.9330755502676978,
+                    "f1-score": 0.9340204249651007,
+                    "support": 3362.0
+                }
+            },
+            "prediction_seconds": null,
+            "latency_ms_per_window": null
+        },
+        "Weighted Soft Voting": {
+            "accuracy": 0.9339678762641285,
+            "balanced_accuracy": 0.939919326303871,
+            "attack_precision": 0.9781089892873778,
+            "attack_recall": 0.9230769230769231,
+            "attack_f1": 0.9497964721845319,
+            "true_negatives": 1040,
+            "false_positives": 47,
+            "false_negatives": 175,
+            "true_positives": 2100,
+            "confusion_matrix": [
+                [
+                    1040,
+                    47
+                ],
+                [
+                    175,
+                    2100
+                ]
+            ],
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 0.8559670781893004,
+                    "recall": 0.9567617295308187,
+                    "f1-score": 0.9035621198957429,
+                    "support": 1087.0
+                },
+                "ATTACK": {
+                    "precision": 0.9781089892873778,
+                    "recall": 0.9230769230769231,
+                    "f1-score": 0.9497964721845319,
+                    "support": 2275.0
+                },
+                "accuracy": 0.9339678762641285,
+                "macro avg": {
+                    "precision": 0.917038033738339,
+                    "recall": 0.939919326303871,
+                    "f1-score": 0.9266792960401373,
+                    "support": 3362.0
+                },
+                "weighted avg": {
+                    "precision": 0.9386181334385942,
+                    "recall": 0.9339678762641285,
+                    "f1-score": 0.9348480067062709,
+                    "support": 3362.0
+                }
+            },
+            "prediction_seconds": null,
+            "latency_ms_per_window": null
+        }
+    },
+    "notes": [
+        "Temporary validation models were fitted only on the earlier portion of the original training period.",
+        "Saved final models were evaluated on the original untouched chronological test period.",
+        "Majority voting uses four hard predictions; a 2-2 tie is resolved using the average probability.",
+        "Weighted soft voting uses validation balanced accuracy to calculate normalized model weights.",
+        "These results do not establish generalization across independent datasets or attack captures."
+    ]
+}

@@ -1,0 +1,64 @@
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+.coverage
+htmlcov/
+
+# Node & Frontend builds
+node_modules/
+dashboard/node_modules/
+dashboard/dist/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Big Data files & Datasets (CIC-DDoS2019 multi-GB files)
+data/raw/
+data/processed/
+data/cicflowmeter_test/
+*.csv
+*.pcap
+*.pcapng
+*.zip
+*.tar
+*.gz
+*.7z
+
+# Embedded external repos
+tools/CICFlowMeter/
+
+# Runtime databases & logs
+data/*.db
+data/*.db-wal
+data/*.db-shm
+data/*.sqlite
+traffic.db
+*.log
+logs/*.log
+capture.log
+dashboard.log
+
+# Temporary & Build artifacts
+scratch/
+backups/
+*.tmp
+*.bak
+*.backup
+
+# IDE & OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep data directory structure
+!data/.gitkeep

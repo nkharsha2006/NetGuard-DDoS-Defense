@@ -1,0 +1,300 @@
+python -u "c:\Users\nkhar\OneDrive\Documents\about my carrier\cyber security\DDoS-Protection\src\prepare_dataset.py"
+python -u "c:\Users\nkhar\OneDrive\Documents\about my carrier\cyber security\DDoS-Protection\src\prepare_source_dataset.py"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; files=list(Path('data/raw').glob('*.csv')); print('Source files:', len(files)); for_file = None"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; p=next(Path('data/raw').glob('*.csv')); d=pd.read_csv(p, nrows=0); print('File:', p.name); print('Total columns:', len(d.columns)); print('Columns:', d.columns.tolist()); print('Time-related columns:', [c for c in d.columns if any(k in c.lower() for k in ['time','date','timestamp'])]); print('Label-related columns:', [c for c in d.columns if 'label' in c.lower()])"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; p=next(Path('data/raw').glob('*.csv')); d=pd.read_csv(p, nrows=10, low_memory=False); print('File:', p.name); print('\nTimestamp samples:'); print(d[' Timestamp'].head().to_string(index=False)); print('\nLabels:'); print(d[' Label'].value_counts(dropna=False).to_dict()); print('\nTimestamp data type:', d[' Timestamp'].dtype)"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; from collections import Counter; files=list(Path('data/raw').glob('*.csv')); print('Checking labels across', len(files), 'files'); exec(\"for p in files:\\n counts=Counter()\\n for chunk in pd.read_csv(p, usecols=lambda c: c.strip() == 'Label', chunksize=200000, low_memory=False):\\n  col=next(iter(chunk.columns)); counts.update(chunk[col].astype(str).str.strip().value_counts().to_dict())\\n print('\\\\n'+p.name, dict(counts))\")"
+files = sorted(Path("data/raw").glob("*.csv"))`
+path = Path("data/raw/DrDoS_DNS.csv")`
+path = Path("data/raw/DrDoS_DNS.csv")`
+path = Path("data/raw/DrDoS_DNS.csv")`
+path = Path("data/raw/DrDoS_DNS.csv")`
+folder = Path("data/raw")`
+notepad src\prepare_combined_window_dataset.py
+.\.venv\Scripts\python.exe src\prepare_combined_window_dataset.py
+path = Path("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv(root / "data/processed/combined_window_experiment.csv")`
+dataset_path = root / "data/processed/combined_window_experiment.csv"`
+Get-Content .\src\prepare_combined_window_dataset.py`
+    raise FileNotFoundError("No CSV files found in data/raw")`
+    root / "data" / "processed" / "combined_window_experiment.csv",`
+Get-Content .\src\prepare_combined_window_dataset.py
+path = Path("data/processed/combined_window_experiment.csv")`
+path = Path("data/processed/combined_window_experiment.csv")`
+path = Path("data/processed/combined_window_experiment.csv")`
+path = Path("data/processed/combined_window_experiment.csv")`
+path = Path("data/processed/combined_window_experiment.csv")`
+dataset_path = Path("data/processed/combined_window_experiment.csv")`
+    "data/processed/combined_window_experiment.csv",`
+    "DrDoS_NTP": ("09:17:11", "10:51:39"),`
+    "DrDoS_DNS": ("10:51:39", "11:22:40"),`
+    "DrDoS_LDAP": ("11:22:40", "11:32:32"),`
+    "DrDoS_MSSQL": ("11:32:32", "11:47:08"),`
+    "DrDoS_NetBIOS": ("11:47:08", "12:00:13"),`
+    "DrDoS_SNMP": ("12:00:13", "12:23:13"),`
+    "DrDoS_UDP": ("12:36:57", "13:04:45"),`
+    "data/processed/combined_window_experiment.csv",`
+    "data/processed/combined_window_experiment.csv",`
+    "data/processed/combined_window_experiment.csv",`
+raw_dir = Path("data/raw")`
+file_path = Path("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+Get-Content .\src\prepare_combined_window_dataset.py
+raw_dir = Path("data/raw")`
+Get-ChildItem .\data\raw\*.csv |`
+Get-Item .\data\processed\combined_window_experiment.csv |`
+script_path = Path("src/prepare_combined_window_dataset.py").resolve()`
+original_path = "data/processed/combined_window_experiment.csv"`
+    "data/processed/combined_window_experiment.csv"`
+    "data/processed/combined_window_experiment.csv"`
+for item in sorted(Path("data/raw").iterdir()):`
+    "data/processed/combined_window_experiment.csv",`
+path = Path("data/processed/combined_window_experiment.csv")`
+    "data/raw/DrDoS_DNS.csv",`
+    "data/raw/DrDoS_UDP.csv"`
+    "data/raw/DrDoS_DNS.csv",`
+    "data/raw/DrDoS_UDP.csv"`
+    "data/raw/DrDoS_DNS.csv",`
+    "data/raw/DrDoS_UDP.csv"`
+Get-Content .\src\prepare_combined_window_dataset.py
+path = "data/processed/combined_window_experiment.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+raw_dir = Path("data/raw")`
+raw_dir = Path("data/raw")`
+raw_dir = Path("data/raw")`
+raw_dir = Path("data/raw")`
+file = "data/raw/DrDoS_DNS.csv"`
+RAW_DIR = Path("data/raw")`
+    print("ERROR: No CSV files found in data/raw")`
+.\.venv\Scripts\python.exe -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv', nrows=3); print('Columns:'); print(d.columns.tolist()); print('\nSample:'); print(d.to_string(index=False))"
+Get-Content .\src\prepare_combined_window_dataset.py
+path = "data/processed/combined_window_experiment.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+Get-Content .\src\prepare_combined_window_dataset.py
+path = "data/processed/combined_window_experiment.csv"`
+raw_dir = Path("data/raw")`
+Get-Content .\src\prepare_combined_window_dataset.py
+raw_dir = Path("data/raw")`
+print("\nINSPECTING DrDoS_NTP.csv")`
+file = raw_dir / "DrDoS_NTP.csv"`
+file = Path("data/raw/DrDoS_NTP.csv")`
+file = Path("data/raw/DrDoS_NTP.csv")`
+file = Path("data/raw/DrDoS_NTP.csv")`
+raw_dir = Path("data/raw")`
+for file in sorted(Path("data/raw").glob("*.csv")):`
+for file in sorted(Path("data/raw").glob("*.csv")):`
+path = Path("data/processed/combined_window_experiment.csv")`
+Get-Content .\src\prepare_combined_window_dataset.py
+    / "combined_window_experiment.csv"`
+Get-Content .\src\prepare_combined_window_dataset.py
+notepad .\src\prepare_combined_window_dataset.py
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "Flow Bytes/s|Packet Length Mean|Flow Duration|Total Fwd Packets|Total Backward Packets|flow_bytes_per_second_mean|packet_length_mean" -Context 5,10
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "RAW_FILES|DrDoS|TFTP|glob|read_csv|chunksize" -Context 3,5
+Get-Content .\src\prepare_combined_window_dataset.py -TotalCount 45
+Get-ChildItem .\data\raw\ -File -Filter *.csv |`
+for path in sorted(Path("data/raw").glob("*.csv")):`
+path = Path("data/processed/combined_window_experiment.csv")`
+path = Path("data/processed/combined_window_experiment.csv")`
+path = Path("data/processed/combined_window_experiment.csv")`
+dataset_path = "data/processed/combined_window_experiment.csv"`
+dataset_path = "data/processed/combined_window_experiment.csv"`
+DATASET = "data/processed/combined_window_experiment.csv"`
+DATASET = "data/processed/combined_window_experiment.csv"`
+DATASET = "data/processed/combined_window_experiment.csv"`
+DATASET = "data/processed/combined_window_experiment.csv"`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+Get-Content .\src\prepare_combined_window_dataset.py
+RAW_DIR = Path("data/raw")`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+RAW_DIR = Path("data/raw")`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+dataset = "data/processed/combined_window_experiment.csv"`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "Timestamp|floor|groupby|flow_count|Flow Duration|Flow Packets/s|Flow Bytes/s|Packet Length Mean" -Context 3,6
+Get-Content .\src\prepare_combined_window_dataset.py | Select-Object -Skip 145 -First 65
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "NUMERIC_COLUMNS|Packet Length Mean|Flow Bytes/s|Flow Duration|Total Length" -Context 3,5
+path = Path("data/raw/TFTP.csv")`
+path = "data/raw/TFTP.csv"`
+path = "data/raw/TFTP.csv"`
+Get-Item .\data\raw\TFTP.csv | Select-Object Name, Length
+path = "data/raw/TFTP.csv"`
+df = pd.read_csv("data/raw/TFTP.csv", nrows=100000)`
+df = pd.read_csv("data/raw/TFTP.csv", nrows=5)`
+df = pd.read_csv("data/raw/TFTP.csv", nrows=100000)`
+df = pd.read_csv("data/raw/TFTP.csv", nrows=100000)`
+path = "data/processed/combined_window_experiment.csv"`
+    "data/processed/combined_window_experiment.csv"`
+DATASET = "data/processed/combined_window_experiment.csv"`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+Get-Content .\src\prepare_combined_window_dataset.py | Select-String -Pattern "Timestamp|window_start|groupby|floor|NUMERIC_COLUMNS" -Context 3,5
+path = Path("data/raw/DrDoS_DNS.csv")`
+path = "data/raw/DrDoS_DNS.csv"`
+path = "data/raw/DrDoS_DNS.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+path = "data/processed/combined_window_experiment.csv"`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+    "data/processed/combined_window_experiment.csv",`
+    "data/processed/combined_window_experiment.csv",`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "ACK Flag Count|ack_flag_count_sum|NUMERIC_COLUMNS|groupby|sum" -Context 3,5
+path = "data/raw/DrDoS_DNS.csv"`
+path = "data/raw/DrDoS_DNS.csv"`
+path = "data/raw/DrDoS_DNS.csv"`
+path = "data/raw/DrDoS_DNS.csv"`
+Get-ChildItem .\data\raw -Filter *.csv | Select-Object Name, @{Name="Size_MB";Expression={[math]::Round($_.Length / 1MB, 2)}} | Format-Table -AutoSize
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "INPUT|RAW|glob|rglob|\.csv|files =" -Context 2,4
+path = "data/processed/combined_window_experiment.csv"`
+path = "data/processed/combined_window_experiment.csv"`
+Get-Content .\src\prepare_combined_window_dataset.py
+files = sorted(Path("data/raw").glob("*.csv"))`
+path = Path("data/processed/combined_window_experiment.csv")`
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "Flow Duration|Flow Bytes/s|Flow Packets/s|Packet Length Mean|SYN Flag Count|ACK Flag Count|RST Flag Count|sums|means" -Context 3,5
+Get-ChildItem .\data\raw -Filter *.csv | Select-Object Name, Length
+path = "data/raw/DrDoS_DNS.csv"`
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "groupby|floor|window_start|flow_count|sums|counts|Flow Bytes/s|Packet Length Mean" -Context 3,5
+Get-Content .\src\prepare_combined_window_dataset.py | Select-Object -Skip 175 -First 35
+Get-Content .\src\prepare_combined_window_dataset.py | Select-Object -Skip 85 -First 45
+training_file = "data/processed/combined_window_experiment.csv"`
+training_file = "data/processed/combined_window_experiment.csv"`
+training_file = "data/processed/combined_window_experiment.csv"`
+Get-ChildItem .\src -File | Select-String -Pattern "combined_window_experiment|flow_bytes_per_second_mean|flow_packets_per_second_mean|groupby|resample" | Select-Object Path, LineNumber, Line
+Get-ChildItem .\src -File | Select-String -Pattern "combined_window_experiment|flow_bytes_per_second_mean|flow_packets_per_second_mean|groupby|resample" | ForEach-Object { "{0}:{1}: {2}" -f $_.Path, $_.LineNumber, $_.Line.Trim() }
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-ChildItem .\data\raw -Filter *.csv | Select-Object Name, Length
+for path in sorted(Path("data/raw").glob("*.csv")):`
+for path in sorted(Path("data/raw").glob("*.csv")):`
+for path in sorted(Path("data/raw").glob("*.csv")):`
+for path in sorted(Path("data/raw").glob("*.csv")):`
+for path in sorted(Path("data/raw").glob("*.csv")):`
+for path in sorted(Path("data/raw").glob("*.csv")):`
+Select-String -Path .\src\*.py -Pattern "combined_window_experiment|flow_bytes_per_second_mean|groupby|resample|window" -Context 2,5
+Get-Content .\src\prepare_combined_window_dataset.py | Select-Object -Skip 130 -First 65
+Get-Content .\src\prepare_combined_window_dataset.py | Select-Object -Skip 185 -First 65
+Get-Content .\src\prepare_combined_window_dataset.py | Select-Object -Skip 75 -First 60
+Get-ChildItem -Path . -Recurse -Filter *.py | Where-Object { $_.FullName -notmatch '\\.venv\\|\\__pycache__\\' } | Select-String -Pattern 'combined_window_experiment|source_aware_dataset|ddos_cleaned_experiment' | Select-Object Path,LineNumber,Line
+Get-ChildItem -Path . -Recurse -Filter *.py | Where-Object { $_.FullName -notmatch '\\.venv\\|\\__pycache__\\' } | Select-String -Pattern 'combined_window_experiment|source_aware_dataset|ddos_cleaned_experiment' | ForEach-Object { "`nFILE: $($_.Path)`nLINE: $($_.LineNumber)`nCODE: $($_.Line.Trim())" }
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-ChildItem .\data\raw -Filter *.csv | Select-Object Name,Length
+.\.venv\Scripts\python.exe -c "from pathlib import Path; import pandas as pd; files=sorted(Path('data/raw').glob('*.csv')); [(print('\nFILE:',f.name),print('PROTOCOL COLUMN:',[c for c in pd.read_csv(f,nrows=0,encoding='utf-8-sig').columns if 'protocol' in c.lower()]),print('COLUMNS:',list(pd.read_csv(f,nrows=0,encoding='utf-8-sig').columns))) for f in files]"
+.\.venv\Scripts\python.exe -c "from pathlib import Path; import pandas as pd; from collections import Counter; files=sorted(Path('data/raw').glob('*.csv')); counts={}; for_dummy=0; exec(\"for f in files:\\n print('\\\\nFILE:',f.name)\\n c=Counter()\\n for chunk in pd.read_csv(f,usecols=[' Protocol'],chunksize=200000,low_memory=False):\\n  c.update(chunk[' Protocol'].astype(str).str.strip().value_counts().to_dict())\\n print('PROTOCOL COUNTS:',dict(c))\")"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from collections import Counter; from pathlib import Path; files=sorted(Path('data/raw').glob('*.csv')); [(print('\nFILE:',f.name),print('PROTOCOL COUNTS:',dict(Counter(v for chunk in pd.read_csv(f,usecols=[' Protocol'],chunksize=200000,low_memory=False) for v in chunk[' Protocol'].astype(str).str.strip())))) for f in files]"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; files=sorted(Path('data/raw').glob('*.csv')); cols=[' Protocol',' Label',' Timestamp',' Flow Duration',' Total Fwd Packets',' Total Backward Packets',' Flow Packets/s',' Flow Bytes/s',' Packet Length Mean']; [(print('\nFILE:',f.name),print((lambda x:x.to_string(index=False))(next((x[x[' Protocol'].astype(str).str.strip().eq('0')].head(3) for x in pd.read_csv(f,usecols=cols,chunksize=200000,low_memory=False) if x[' Protocol'].astype(str).str.strip().eq('0').any()),pd.DataFrame(columns=cols))))) for f in files]"
+.\.venv\Scripts\python.exe -c "import pandas as pd; f='data/raw/DrDoS_DNS.csv'; cols=pd.read_csv(f,nrows=0).columns.tolist(); [print(repr(c)) for c in cols if any(x in c.lower() for x in ['protocol','label','timestamp','duration','packet','byte'])]"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; files=sorted(Path('data/raw').glob('*.csv')); cols=[' Protocol',' Label',' Timestamp',' Flow Duration',' Total Fwd Packets',' Total Backward Packets',' Flow Packets/s','Flow Bytes/s',' Packet Length Mean']; exec('for f in files:\n print(\"\\nFILE:\",f.name)\n found=0\n for chunk in pd.read_csv(f,usecols=cols,chunksize=200000,low_memory=False):\n  rows=chunk[chunk[\" Protocol\"].astype(str).str.strip().eq(\"0\")]\n  if not rows.empty:\n   print(rows.head(3).to_string(index=False))\n   found=1\n   break\n if not found: print(\"No protocol-0 records found\")')"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; files=sorted(Path('data/raw').glob('*.csv')); cols=[' Protocol',' Label',' Timestamp',' Flow Duration',' Total Fwd Packets',' Total Backward Packets',' Flow Packets/s','Flow Bytes/s',' Packet Length Mean']; [(print('\nFILE:',f.name),print((lambda r:r.head(3).to_string(index=False) if r is not None else 'No protocol-0 records')(next((c[c[' Protocol'].astype(str).str.strip().eq('0')] for c in pd.read_csv(f,usecols=cols,chunksize=200000,low_memory=False) if c[' Protocol'].astype(str).str.strip().eq('0').any()),None)))) for f in files]"
+for f in sorted(Path('data/raw').glob('*.csv')):`
+for f in sorted(Path('data/raw').glob('*.csv')):`
+for f in sorted(Path('data/raw').glob('*.csv')):`
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); s=d['packet_length_mean']; print('TRAINING DATA packet_length_mean'); print(s.describe(percentiles=[0.01,0.05,0.25,0.5,0.75,0.95,0.99]).to_string()); print('\n10 SMALLEST VALUES'); print(s.nsmallest(10).to_string(index=False)); print('\n10 LARGEST VALUES'); print(s.nlargest(10).to_string(index=False))"
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); cols=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; print(d[cols].describe(percentiles=[0.01,0.05,0.5,0.95,0.99]).T.to_string())"
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-ChildItem .\data\raw -File | Select-Object Name,Length
+python -c "from pathlib import Path; import pandas as pd; p=Path('data/raw'); files=sorted(p.glob('*.csv')); exec(\"for f in files:\\n    print('\\\\nFILE:', f.name)\\n    t=pd.read_csv(f,usecols=['Timestamp'],encoding='utf-8-sig',low_memory=False)['Timestamp']\\n    d=pd.to_datetime(t,errors='coerce')\\n    print('Rows:',len(d))\\n    print('Start:',d.min())\\n    print('End:',d.max())\\n    print('Invalid timestamps:',d.isna().sum())\")"
+files = sorted(Path("data/raw").glob("*.csv"))`
+python -c "import pandas as pd; p='data/raw/DrDoS_DNS.csv'; print(repr(pd.read_csv(p,nrows=0,encoding='utf-8-sig').columns.tolist()))"
+Select-String -Path .\src\prepare_combined_window_dataset.py -Pattern "windows =|for file|window_start|entry\[|Label|ATTACK|BENIGN" -Context 2,3
+python -c "import pandas as pd; p='data/processed/combined_window_experiment.csv'; d=pd.read_csv(p); print('Total windows:',len(d)); print('\nWindow label counts:'); print(d['label'].value_counts()); print('\nAttack flow count in ATTACK windows:'); print(d.loc[d['label']=='ATTACK','attack_flow_count'].describe()); print('\nBenign flow count in ATTACK windows:'); print(d.loc[d['label']=='ATTACK','benign_flow_count'].describe()); print('\nMixed ATTACK windows:',((d['attack_flow_count']>0)&(d['benign_flow_count']>0)).sum()); print('Pure ATTACK windows:',((d['attack_flow_count']>0)&(d['benign_flow_count']==0)).sum()); print('Pure BENIGN windows:',((d['attack_flow_count']==0)&(d['benign_flow_count']>0)).sum())"
+python -c "import pandas as pd; p='data/processed/combined_window_experiment.csv'; d=pd.read_csv(p); features=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; print(d.groupby('label')[features].median().T.to_string()); print('\n\nCLASS COUNTS:'); print(d.groupby('label').size().to_string())"
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); f=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; print('TRAINING DATASET FEATURE RANGES'); print(d[f].describe(percentiles=[.01,.05,.25,.5,.75,.95,.99]).T.to_string())"
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); f=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; print(d.groupby('label')[f].quantile([0.05,0.25,0.50,0.75,0.95]).to_string())"
+path = Path("data/processed/combined_window_experiment.csv")`
+path = "data/processed/combined_window_experiment.csv"`
+df = pd.read_csv("data/processed/combined_window_experiment.csv")`
+Get-ChildItem -Path . -Recurse -Filter *.py | Select-String -Pattern "combined_window_experiment|flow_packets_per_second|packet_length_mean|total_fwd_packets_sum" | Select-Object Path, LineNumber, Line
+Get-ChildItem -Path . -Recurse -Filter *.py | Select-String -Pattern "combined_window_experiment|flow_packets_per_second|packet_length_mean|total_fwd_packets_sum" | Select-Object Path, LineNumber, Line
+Get-Content .\src\prepare_combined_window_dataset.py
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); f=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; print('DATASET SHAPE:',d.shape); print('\nCLASS COUNTS:\n',d['label'].value_counts()); print('\nBENIGN FEATURE DISTRIBUTION:\n',d[d['label']=='BENIGN'][f].describe(percentiles=[.01,.25,.5,.75,.95,.99]).T.to_string());"
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); f=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; print(d.groupby('label')[f].median().T.to_string()); print('\n99TH PERCENTILE COMPARISON:\n'); print(d.groupby('label')[f].quantile(.99).T.to_string())"
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv',parse_dates=['window_start']).sort_values('window_start').reset_index(drop=True); i=int(len(d)*0.8); print('TRAIN PERIOD:',d.window_start.iloc[0],'TO',d.window_start.iloc[i-1]); print('\nTRAIN LABEL COUNTS:\n',d.iloc[:i].label.value_counts()); print('\nTEST PERIOD:',d.window_start.iloc[i],'TO',d.window_start.iloc[-1]); print('\nTEST LABEL COUNTS:\n',d.iloc[i:].label.value_counts()); print('\nTRAIN LABEL PROPORTIONS:\n',d.iloc[:i].label.value_counts(normalize=True).round(4)); print('\nTEST LABEL PROPORTIONS:\n',d.iloc[i:].label.value_counts(normalize=True).round(4))"
+python -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); i=int(len(d)*0.8); f=['flow_count','flow_duration_mean','total_fwd_packets_sum','total_backward_packets_sum','flow_packets_per_second_mean','flow_bytes_per_second_mean','packet_length_mean','syn_flag_count_sum','ack_flag_count_sum','rst_flag_count_sum']; tr=d.iloc[:i]; te=d.iloc[i:]; print('BENIGN TRAIN MEDIANS:\n',tr[tr.label=='BENIGN'][f].median().to_string()); print('\nBENIGN TEST MEDIANS:\n',te[te.label=='BENIGN'][f].median().to_string()); print('\nBENIGN TRAIN 95TH PERCENTILES:\n',tr[tr.label=='BENIGN'][f].quantile(.95).to_string()); print('\nBENIGN TEST 95TH PERCENTILES:\n',te[te.label=='BENIGN'][f].quantile(.95).to_string())"
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-ChildItem .\data\raw -File
+Get-Content .\src\prepare_combined_window_dataset.py
+raw_dir = Path("data/raw")`
+raw_dir = Path("data/raw")`
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-Content .\src\prepare_combined_window_dataset.py
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; p=Path('data/processed/combined_window_experiment.csv'); d=pd.read_csv(p); print('Rows:',len(d)); print('\nLabels:'); print(d['Label'].value_counts()); print('\nColumns:'); print(d.columns.tolist())"
+.\.venv\Scripts\python.exe -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv', nrows=5); print('Columns:'); [print(repr(c)) for c in d.columns]; print('\nFirst 5 rows:'); print(d.to_string(index=False))"
+.\.venv\Scripts\python.exe -c "import pandas as pd; d=pd.read_csv('data/processed/combined_window_experiment.csv'); print('TOTAL ROWS:',len(d)); print('\nLABEL DISTRIBUTION:'); print(d['label'].value_counts()); print('\nLABEL PERCENTAGES:'); print(d['label'].value_counts(normalize=True).mul(100).round(2)); print('\nDUPLICATE TIMESTAMPS:',d['window_start'].duplicated().sum()); print('\nTIMESTAMP RANGE:'); print('Start:',d['window_start'].min()); print('End:',d['window_start'].max()); print('\nMISSING VALUES:',d.isna().sum().sum())"
+.\.venv\Scripts\python.exe -c "import pandas as pd; from pathlib import Path; p=Path('data/processed/combined_window_experiment.csv'); d=pd.read_csv(p); t=pd.to_datetime(d['window_start']).dropna().drop_duplicates().sort_values(); raw=set(); exec(\"for f in Path('data/raw').glob('*.csv'):\\n for c in pd.read_csv(f,usecols=['Timestamp'],chunksize=200000,low_memory=False):\\n  raw.update(pd.to_datetime(c['Timestamp'],errors='coerce').dropna().dt.floor('s'))\"); extra=t[~t.dt.floor('s').isin(raw)]; print('Extra timestamps:',len(extra)); print('First:',extra.min()); print('Last:',extra.max()); print('\\nCounts by hour:'); print(extra.groupby(extra.dt.floor('h')).size().to_string()); print('\\nFirst 20:'); print(extra.head(20).to_string(index=False)); print('\\nLast 20:'); print(extra.tail(20).to_string(index=False))"
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-Item .\data\processed\combined_window_experiment.csv |`
+Get-ChildItem .\data\raw\*.csv |`
+Get-Item .\src\prepare_combined_window_dataset.py |`
+git log -5 --format="%h %ad %s" --date=iso -- src/prepare_combined_window_dataset.py
+Select-String -Path .\src\prepare_combined_window_dataset.py ``
+    Select-String -Pattern "combined_window_audit|combined_window_experiment|dns_window_experiment" |`
+training_file = root / "combined_window_experiment.csv"`
+    root / "combined_window_experiment.csv",`
+Get-Content .\src\prepare_combined_window_dataset.py
+Get-Item .\data\processed\combined_window_experiment.csv,`
+         .\src\prepare_combined_window_dataset.py |`
+    root / "combined_window_experiment.csv",`
+Get-ChildItem .\data\raw -Force |`
+Get-Content .\src\prepare_source_dataset.py
+Get-ChildItem .\data\raw -Recurse -File -Filter *.csv |`
+         .\src\prepare_source_dataset.py |`
+    "DrDoS_SSDP.csv",`
+    "Syn.csv",`
+    "UDPLag.csv"`
+-Recurse -File -Filter "DrDoS_SSDP.csv" |`
+Where-Object { $_.Name -in @("Syn.csv", "UDPLag.csv") } |`
+    r"C:\Users\nkhar\OneDrive\Documents\class\sem 5\clg_project\research papers\Review-0\data sets\CSV-01-12\01-12\DrDoS_SSDP.csv"`
+$missingFiles = @("Syn.csv", "UDPLag.csv")`
+Select-String -Pattern "CIC-DDoS2019|CICDDoS2019|Syn.csv|UDPLag.csv|DrDoS_SSDP|Kaggle|download" |`
+Get-ChildItem .\data\raw -File |`
+Get-ChildItem .\data\raw -File
+Get-ChildItem .\data\raw -Recurse -File |`
+    $_.Name -in @("Syn.csv", "UDPLag.csv", "DrDoS_SSDP.csv")`
+        "prepare_source_dataset.py"`
+Get-Content .\src\prepare_dataset.py
+Get-Content .\src\prepare_combined_window_dataset.py
+python -c "import pandas as pd; p='data/processed/combined_window_experiment.csv'; d=pd.read_csv(p); print('Rows:',len(d)); print('Columns:',list(d.columns)); print('Unique timestamps:',d['window_start'].nunique()); print('First timestamp:',d['window_start'].min()); print('Last timestamp:',d['window_start'].max()); print('\nLabels:'); print(d['label'].value_counts())"
+Get-Item .\data\processed\combined_window_experiment.csv |`
+Select-String -Pattern "combined_window_experiment|to_csv|window_start" |`
+Select-String -SimpleMatch "combined_window_experiment.csv" |`
+Select-String -SimpleMatch "combined_window_experiment.csv" |`
+    ".\src\prepare_combined_window_dataset.py"`
+    Select-String -Pattern "prepare_combined_window_dataset|combined_window_experiment|prepare_source_dataset|prepare_dataset"
+    Select-String -Pattern "DrDoS_|Syn.csv|UDPLag.csv|SSDP.csv|data.raw"
+    Select-String -Pattern "prepare_combined_window_dataset|combined_window_experiment|prepare_source_dataset|prepare_dataset|DrDoS_|Syn.csv|UDPLag.csv|SSDP.csv|data.raw" |`

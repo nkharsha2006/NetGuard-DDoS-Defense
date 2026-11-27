@@ -1,0 +1,5 @@
+2026-11-01 06:36:18 INFO  cic.cs.unb.ca.ifm.Cmd    The pcap file or folder does not exist! -> INPUT_PCAP_PATH
+2026-11-01 06:36:22 INFO  cic.cs.unb.ca.ifm.Cmd    The pcap file or folder does not exist! -> C:\captures\normal.pcap
+2026-11-01 06:43:17 INFO  cic.cs.unb.ca.ifm.Cmd    You select: C:\Users\nkhar\OneDrive\Documents\about my carrier\cyber security\DDoS-Protection\data\cicflowmeter_test\input\normal_browsing.pcap
+2026-11-01 06:43:17 INFO  cic.cs.unb.ca.ifm.Cmd    Out folder: C:\Users\nkhar\OneDrive\Documents\about my carrier\cyber security\DDoS-Protection\data\cicflowmeter_test\output
+2026-11-01 06:43:18 INFO  cic.cs.unb.ca.ifm.Cmd    CICFlowMeter received 1 pcap file

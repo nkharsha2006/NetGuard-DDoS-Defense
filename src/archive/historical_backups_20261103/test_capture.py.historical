@@ -1,0 +1,18 @@
+
+from scapy.all import sniff
+
+INTERFACE = r"\Device\NPF_{2E5C38C9-CD77-4B6A-A843-CDF34474FC09}"
+
+def show_packet(packet):
+    print(packet.summary())
+
+print("Starting capture on the selected interface...")
+packets = sniff(
+    iface=INTERFACE,
+    prn=show_packet,
+    count=10,
+    timeout=20,
+    store=True
+)
+
+print(f"\nCapture finished. Packets captured: {len(packets)}")

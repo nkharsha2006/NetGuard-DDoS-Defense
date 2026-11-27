@@ -1,0 +1,103 @@
+{
+    "evaluation_source": "DrDoS_SSDP.csv",
+    "training_dataset": "C:\\Users\\nkhar\\OneDrive\\Documents\\about my carrier\\cyber security\\DDoS-Protection\\data\\processed\\combined_window_experiment.csv",
+    "evaluation_windows": 822,
+    "excluded_current_timestamp_overlaps": 2,
+    "evaluation_label_counts": {
+        "ATTACK": 821,
+        "BENIGN": 1
+    },
+    "models": {
+        "Random Forest": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1.0
+                },
+                "ATTACK": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 821.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 822.0
+                },
+                "weighted avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 822.0
+                }
+            },
+            "confusion_matrix_labels": [
+                "BENIGN",
+                "ATTACK"
+            ],
+            "confusion_matrix": [
+                [
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    821
+                ]
+            ]
+        },
+        "SVC": {
+            "accuracy": 1.0,
+            "balanced_accuracy": 1.0,
+            "classification_report": {
+                "BENIGN": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 1.0
+                },
+                "ATTACK": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 821.0
+                },
+                "accuracy": 1.0,
+                "macro avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 822.0
+                },
+                "weighted avg": {
+                    "precision": 1.0,
+                    "recall": 1.0,
+                    "f1-score": 1.0,
+                    "support": 822.0
+                }
+            },
+            "confusion_matrix_labels": [
+                "BENIGN",
+                "ATTACK"
+            ],
+            "confusion_matrix": [
+                [
+                    1,
+                    0
+                ],
+                [
+                    0,
+                    821
+                ]
+            ]
+        }
+    },
+    "historical_training_independence": "Not fully verified: historical training used 19,031 windows, while the current CSV has 16,810. The exact historical training timestamps are unavailable."
+}
